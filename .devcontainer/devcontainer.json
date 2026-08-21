@@ -1,10 +1,13 @@
 {
-  "name": "Cybersecurity GUI Lab",
+  "name": "Cyber GUI Lab",
 
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
 
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vscode",
+      "webPort": "6080"
+    }
   },
 
   "forwardPorts": [
@@ -17,5 +20,5 @@
     }
   },
 
-  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-goodies dbus-x11 xterm mousepad thunar nmap net-tools iputils-ping traceroute curl wget git python3 python3-pip wireshark && sed -i 's/^exec fluxbox$/exec startxfce4/' ~/.fluxbox/startup"
+  "postCreateCommand": "bash .devcontainer/install-tools.sh"
 }
